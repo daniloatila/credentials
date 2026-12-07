@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio de certificações profissionais, formação acadêmica e cursos complementares.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Professional Credentials Hub">
+  <meta property="og:title" content="Professional Credentials Hub · Danilo Silva">
+  <meta property="og:description" content="Certificações ANBIMA, formação acadêmica e cursos em finanças, dados e automação de Danilo Silva.">
+  <meta property="og:url" content="https://daniloatila.github.io/credentials/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://daniloatila.github.io/credentials/assets/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Capa do Professional Credentials Hub de Danilo Silva. Certificações, formação acadêmica e cursos profissionais.">
+  <title>Professional Credentials Hub</title>
+  <link rel="canonical" href="https://daniloatila.github.io/credentials/">
+  <link rel="icon" href="./assets/mark.png" type="image/png">
+  <link rel="preload" href="./data/credentials.json" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/preferences.js"></script>
+  <script type="module" id="portal-module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Ir para o conteúdo</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a href="#main" class="brand" aria-label="Professional Credentials Hub">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Professional<br><strong>Credentials Hub</strong></span>
+      </a>
+      <nav class="header-nav" data-i18n-label="navigation" aria-label="Navegação principal">
+        <a href="#credenciais" id="nav-catalog" data-i18n="navCatalog">Acervo</a>
+      </nav>
+      <div class="preferences">
+        <div class="languages" role="group" aria-label="Idioma" data-i18n-label="language">
+          <button type="button" class="language-button" data-lang="pt" aria-label="PT · Português" aria-pressed="true">PT</button>
+          <button type="button" class="language-button" data-lang="en" aria-label="EN · English" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="theme" class="theme-button" aria-label="Ativar modo escuro" title="Ativar modo escuro">
+          <span class="theme-glyph" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="person-name">
+      <div class="frame intro-inner">
+        <div class="intro-copy">
+          <h1 id="person-name">Credenciais profissionais</h1>
+          <p id="headline" class="intro-headline" hidden></p>
+          <p id="summary" class="intro-summary" hidden></p>
+          <div class="intro-actions">
+            <a class="button button-primary" href="#credenciais" data-i18n="browseAll">Explorar credenciais</a>
+            <div class="profile-links" id="intro-links" hidden></div>
+          </div>
+        </div>
+        <dl class="metrics" id="metrics" aria-label="Indicadores de credenciais" data-i18n-label="metricsLabel">
+          <div class="metric-block">
+            <dt data-i18n="qualifications">Qualificações registradas</dt>
+            <dd id="credential-count">—</dd>
+          </div>
+          <div class="metric-block">
+            <dt data-i18n="academicHours">Horas de formação acadêmica</dt>
+            <dd id="academic-hours">—</dd>
+          </div>
+          <div class="metric-block">
+            <dt data-i18n="complementaryHours">Horas de formação complementar</dt>
+            <dd id="complementary-hours">—</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="frame featured-areas" id="featured-areas" aria-labelledby="areas-heading" hidden>
+      <h2 id="areas-heading" data-i18n="areasHeading">Áreas de formação</h2>
+      <ul class="featured-topic-grid" id="featured-topics"></ul>
+    </section>
+
+    <section class="frame catalog" id="credenciais" aria-labelledby="catalog-heading" tabindex="-1">
+      <div class="section-heading">
+        <h2 id="catalog-heading" data-i18n="catalog" tabindex="-1">Acervo de credenciais</h2>
+        <p id="result-status" role="status" aria-atomic="true" tabindex="-1"></p>
+      </div>
+      <div class="catalog-tools" id="catalog-tools" hidden>
+        <div class="search-row">
+          <label class="search-box" for="search">
+            <span class="search-glyph" aria-hidden="true"></span>
+            <span class="sr-only" data-i18n="searchLabel">Pesquisar credenciais</span>
+            <input type="search" id="search" placeholder="Título, instituição ou tema" autocomplete="off" data-i18n-placeholder="searchPlaceholder">
+          </label>
+        </div>
+        <div class="view-row">
+          <div class="view-options" role="group" aria-label="Visualização do acervo" data-i18n-label="catalogView">
+            <button type="button" data-view="summary" aria-pressed="true" data-i18n="summaryView">Resumida</button>
+            <button type="button" data-view="full" aria-pressed="false" data-i18n="fullView">Completa</button>
+          </div>
+          <button type="button" id="clear-filters" class="text-button" data-i18n="clearFilters" disabled>Limpar filtros</button>
+        </div>
+        <div class="filter-grid">
+          <label class="filter">
+            <span data-i18n="filterCategory">Categoria</span>
+            <select id="category"></select>
+          </label>
+          <label class="filter">
+            <span data-i18n="filterIssuer">Instituição</span>
+            <select id="issuer"></select>
+          </label>
+          <label class="filter">
+            <span data-i18n="filterYear">Ano</span>
+            <select id="year"></select>
+          </label>
+          <label class="filter">
+            <span data-i18n="sortLabel">Ordenar por</span>
+            <select id="sort"></select>
+          </label>
+        </div>
+      </div>
+      <div class="loading-panel" id="loading-panel" role="status" aria-atomic="true" hidden>
+        <span class="loading-dot" aria-hidden="true"></span>
+        <span id="loading-message" data-i18n="loading">Carregando credenciais…</span>
+      </div>
+      <div class="error-panel" id="error-panel" hidden>
+        <p id="load-error-message" role="alert"></p>
+        <button type="button" class="button button-secondary" id="retry" data-i18n="retry">Tentar novamente</button>
+      </div>
+      <div class="error-panel" id="startup-panel" hidden>
+        <div data-startup-language="pt">
+          <p role="alert">Não foi possível abrir o acervo.</p>
+          <p data-file-hint hidden>Abra o portal pelo endereço que você recebeu.</p>
+          <a class="button button-secondary" href="./">Recarregar página</a>
+        </div>
+        <div lang="en" data-startup-language="en" hidden>
+          <p role="alert">The collection could not open.</p>
+          <p data-file-hint hidden>Open the portal using the address you received.</p>
+          <a class="button button-secondary" href="./">Reload page</a>
+        </div>
+      </div>
+      <div id="results"></div>
+      <noscript><p class="empty">Ative o JavaScript para explorar o acervo. Enable JavaScript to browse the collection.</p></noscript>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-inner">
+      <strong>Professional Credentials Hub</strong>
+      <div class="profile-links" id="footer-links" hidden></div>
+    </div>
+  </footer>
+
+  <dialog id="credential-dialog" class="credential-dialog" aria-labelledby="credential-title">
+    <div class="dialog-content">
+      <form method="dialog" class="dialog-tools">
+        <button type="submit" class="button button-secondary" data-i18n="close">Fechar</button>
+      </form>
+      <div id="credential-detail"></div>
+    </div>
+  </dialog>
+</body>
+</html>
