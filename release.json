@@ -1,9 +1,9 @@
 {
-  "contentSha256": "546b1f31ac23ee4ffbfe8da86317d2894290cc7de81f5c5d0cab8e28f3a403cd",
+  "contentSha256": "19c510df58cd1ec7f7e46f78e4dcded56270bfdff0fa5c91906f6dfc7ccbd32c",
   "credentials": 142,
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assets/app.js": "0ca6d7171bf077b1c89c4be22e9545915bd8b86aee943af05e7ccc6d7452bd44",
+    "assets/app.js": "dd80e066a8c2457782e55a036aabd0a426bdda09515f30a7420a4b158d4643aa",
     "assets/mark.png": "154635c6ea369fccea9f850c2b96d3b97aa2bf3cbc1b0a233f48c182cc81815e",
     "assets/preferences.js": "a17837e90c0e06dfdbd0187086f47295491bb7d12f37cd3815048d56b7d5eb9e",
     "assets/social-card.png": "ca5f17f86ca7d7abdf0a5f4b2449089f96b91f068282fa116ab52099a911e0d8",
@@ -111,5 +111,5 @@
   },
   "pdfs": 98,
   "schema": 1,
-  "version": "2026.12.07-546b1f31ac23"
+  "version": "2026.12.07-19c510df58cd"
 }

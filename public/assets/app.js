@@ -110,6 +110,25 @@ const synonyms = new Map([
   ['process', 'processes', 'processo', 'processos'], ['quality', 'qualidade'],
 ].flatMap(([key, ...aliases]) => aliases.map((word) => [word, key])));
 const searchConnectors = new Set(['a', 'an', 'and', 'as', 'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'for', 'in', 'of', 'para', 'the']);
+const analyticsTopics = {
+  programming: ['python', 'programming', 'programacao', 'javascript'],
+  'business-intelligence': ['powerbi', 'tableau', 'dax', 'bi'],
+  sql: ['sql', 'postgresql', 'mysql'],
+  spreadsheet: ['excel', 'spreadsheet', 'planilha', 'planilhas'],
+  automation: ['automation'],
+  'artificial-intelligence': ['ia', 'ai', 'inteligencia', 'chatgpt', 'copilot', 'llm'],
+  cloud: ['cloud', 'aws', 'azure', 'gcp', 'nuvem'],
+  'professional-certifications': ['anbima', 'cpa', 'cpror'],
+  tax: ['fiscal', 'tributario', 'tributaria', 'imposto', 'impostos', 'tributos', 'tax'],
+  accounting: ['accounting', 'contabeis'],
+  finance: ['finance', 'investimentos'],
+  english: ['ingles', 'english'],
+  academic: ['graduacao', 'bacharelado', 'degree', 'mba', 'posgraduacao', 'postgraduate'],
+  data: ['data', 'analysis', 'estatistica', 'statistics'],
+  process: ['process', 'quality', 'lean'],
+  management: ['management', 'lideranca', 'leadership', 'negocios', 'business'],
+};
+const analyticsInteractions = new Set();
 const dateFormat = Object.fromEntries(Object.keys(words).map((language) => [language,
   new Intl.DateTimeFormat(language === 'pt' ? 'pt-BR' : language, { month: 'short', year: 'numeric', timeZone: 'UTC' }),
 ]));
@@ -129,6 +148,7 @@ let loadAttempts = 0;
 let view = readPreference('pch-view') === 'full' ? 'full' : 'summary';
 let secondaryOpen = false;
 let resultsAnimation;
+let searchAnalyticsTimer;
 
 function strings() {
   return words[lang];
@@ -256,7 +276,7 @@ function readCollection(value) {
     const hasDuration = duration && Number.isSafeInteger(duration.seconds) && duration.seconds > 0 &&
       (duration.unit === 'clock' || duration.unit === 'class');
     const item = {
-      title: row.title, type, category, issuer, issued, completed, activated,
+      id, title: row.title, type, category, issuer, issued, completed, activated,
       duration: hasDuration ? duration : null,
       classHours: Number.isSafeInteger(row.classHours) && row.classHours > 0 ? row.classHours : null,
       progressCertificate: issuer === 'EF English Live' && category === 'language' && type === 'course',
@@ -480,7 +500,10 @@ function buildArea(topic, { icon, category }) {
   const copy = el('span', 'area-copy');
   copy.append(el('strong', '', label));
   button.append(areaIcon(icon), copy);
-  button.addEventListener('click', () => applyArea(label, category));
+  button.addEventListener('click', () => {
+    applyArea(label, category);
+    reportAnalytics('catalog_area', { topic });
+  });
   row.append(button);
   return row;
 }
@@ -663,7 +686,11 @@ function renderDetail(item) {
   const destination = item.validationUrl || item.documentUrl;
   if (destination) {
     const actions = el('div', 'credential-actions');
-    actions.append(external(item.validationUrl ? t.openValidation : t.openDocument, destination, 'button button-secondary'));
+    const link = external(item.validationUrl ? t.openValidation : t.openDocument, destination, 'button button-secondary');
+    const reportOpen = () => reportCredential(item.validationUrl ? 'credential_validation' : 'credential_pdf', item);
+    link.addEventListener('click', reportOpen);
+    link.addEventListener('auxclick', (event) => { if (event.button === 1) reportOpen(); });
+    actions.append(link);
     content.append(actions);
   }
 }
@@ -673,9 +700,11 @@ function showDetail(item, anchor) {
   dialogAnchor = anchor;
   renderDetail(item);
   node('credential-dialog').showModal();
+  reportCredential('credential_view', item);
 }
 
 function resetFilters() {
+  window.clearTimeout(searchAnalyticsTimer);
   node('search').value = '';
   for (const id of facetIds) node(id).value = '';
 }
@@ -696,7 +725,7 @@ function redirectLegacyCatalogAnchor() {
   node('credenciais').scrollIntoView();
 }
 
-function reportVisit() {
+function reportAnalytics(name, data) {
   const page = new URL(window.location.href);
   if (page.origin !== 'https://daniloatila.github.io' ||
       !['/credentials/', '/credentials/index.html'].includes(page.pathname)) return;
@@ -704,6 +733,11 @@ function reportVisit() {
 
   const website = document.querySelector('meta[name="umami-website-id"]')?.content.trim();
   if (!website || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(website)) return;
+  if (name) {
+    const interaction = `${name}:${JSON.stringify(data)}`;
+    if (analyticsInteractions.has(interaction)) return;
+    analyticsInteractions.add(interaction);
+  }
 
   const { searchParams } = page;
   const content = searchParams.get('utm_content');
@@ -729,9 +763,35 @@ function reportVisit() {
         title: 'Professional Credentials Hub',
         url: `/credentials/${query}`,
         referrer: fromLinkedIn ? 'https://www.linkedin.com/' : '',
+        ...(name ? { name, data } : {}),
       },
     }),
   }).catch(() => {});
+}
+
+function reportSearch() {
+  if (!collection) return;
+  const { query } = criteria();
+  if (!query.some((token) => /\p{L}{2}/u.test(token))) return;
+  const topic = Object.keys(analyticsTopics).find((key) => query.some((word) => analyticsTopics[key].includes(word)));
+  const outcome = node('results').querySelector('.credential-row') ? 'results' : 'empty';
+  reportAnalytics('catalog_search', { topic: topic || 'unclassified', outcome });
+}
+
+function reportCredential(name, item) {
+  if (!/^credential-[a-f0-9]{18}$/.test(item.id)) return;
+  const category = Object.hasOwn(words.en.categories, item.category) ? item.category : 'other';
+  reportAnalytics(name, { credential: item.id, category });
+}
+
+function reportFilter(facet, value) {
+  if (!collection || !value) return;
+  const approved = {
+    category: () => Object.hasOwn(words.en.categories, value),
+    issuer: () => collection.credentials.some((item) => item.issuer === value),
+    year: () => /^\d{4}$/.test(value) && collection.credentials.some((item) => eventDate(item).startsWith(value)),
+  };
+  if (approved[facet]()) reportAnalytics('catalog_filter', { facet, value });
 }
 
 function render() {
@@ -807,8 +867,21 @@ node('theme').addEventListener('click', () => {
   themeLabel();
 });
 
-node('search').addEventListener('input', () => renderResults(true));
-for (const id of [...facetIds, 'sort']) node(id).addEventListener('change', () => renderResults(true));
+node('search').addEventListener('input', (event) => {
+  renderResults(true);
+  window.clearTimeout(searchAnalyticsTimer);
+  if (!event.isComposing) searchAnalyticsTimer = window.setTimeout(reportSearch, 800);
+});
+node('search').addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || event.isComposing) return;
+  window.clearTimeout(searchAnalyticsTimer);
+  reportSearch();
+});
+for (const facet of facetIds) node(facet).addEventListener('change', (event) => {
+  renderResults(true);
+  reportFilter(facet, event.currentTarget.value);
+});
+node('sort').addEventListener('change', () => renderResults(true));
 document.querySelectorAll('[data-view]').forEach((button) => {
   button.addEventListener('click', () => {
     view = button.dataset.view;
@@ -845,4 +918,4 @@ window.addEventListener('hashchange', redirectLegacyCatalogAnchor);
 
 render();
 load();
-reportVisit();
+reportAnalytics();
