@@ -11,7 +11,7 @@
   }
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : dark ? 'dark' : 'light';
-  root.lang = language === 'en' ? 'en' : 'pt-BR';
+  if (language === 'pt' || language === 'en') root.lang = language === 'pt' ? 'pt-BR' : 'en';
 
   const revealShell = () => delete root.dataset.hydrating;
   const showStartupError = () => {

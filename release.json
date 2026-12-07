@@ -1,11 +1,11 @@
 {
-  "contentSha256": "a4b91503c02703d385d6824f7330c248796f57ff2fbb1174ab360539bdd685fe",
+  "contentSha256": "015f8bf0cf9243300264016ffe8ed3d187cad6ab7f2ae36fe845db52e4ca163d",
   "credentials": 142,
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "assets/app.js": "f42d442f43483842db716fb44219f339ff9989a0788380e2adbaaaba62110af2",
     "assets/mark.png": "154635c6ea369fccea9f850c2b96d3b97aa2bf3cbc1b0a233f48c182cc81815e",
-    "assets/preferences.js": "e63d1afcf978a7ecf52d08a3a99387d002351b31d1ee7500192a87229d9df77e",
+    "assets/preferences.js": "a17837e90c0e06dfdbd0187086f47295491bb7d12f37cd3815048d56b7d5eb9e",
     "assets/social-card.png": "ca5f17f86ca7d7abdf0a5f4b2449089f96b91f068282fa116ab52099a911e0d8",
     "assets/styles.css": "fbe4d259e053b6db67996518c04a1defb8d7f6982ac44cac9897c0dc89fcc4e5",
     "data/credentials.json": "76408d0dccca2353cc868168b34db80674232ff2382dc7c43462e8bd1b2af060",
@@ -107,9 +107,9 @@
     "documents/credential-f75e8b775675bc1d9d.pdf": "0d3d1e60eb9364dc4f155f6cb6d5cd89ab802dc00ed35d025b36dcd61b7ab51e",
     "documents/credential-f7f36b90fd258139d3.pdf": "639561b01cb92c2c075dc8d7be3777fb2f19a0d3c662334e1af7ae420875bfb2",
     "documents/credential-f825ae995e3783c8d3.pdf": "bf34a98436512cd58fc0480f60fe5f87de356f857820436f01d8a2353f705db1",
-    "index.html": "d700c096dd4a4421ca94d45e4a76c2f8354649308ecba249789d34899401d46c"
+    "index.html": "15c01e303c8db8d12a87aaaae6de2df73a068553a119d05940d04a8a03cd4145"
   },
   "pdfs": 98,
   "schema": 1,
-  "version": "2026.12.07-a4b91503c027"
+  "version": "2026.12.07-015f8bf0cf92"
 }
