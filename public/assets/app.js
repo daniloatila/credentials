@@ -696,6 +696,44 @@ function redirectLegacyCatalogAnchor() {
   node('credenciais').scrollIntoView();
 }
 
+function reportVisit() {
+  const page = new URL(window.location.href);
+  if (page.origin !== 'https://daniloatila.github.io' ||
+      !['/credentials/', '/credentials/index.html'].includes(page.pathname)) return;
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+
+  const website = document.querySelector('meta[name="umami-website-id"]')?.content.trim();
+  if (!website || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(website)) return;
+
+  const { searchParams } = page;
+  const content = searchParams.get('utm_content');
+  const linkedin = searchParams.get('utm_source') === 'linkedin' &&
+    searchParams.get('utm_medium') === 'profile' && ['destaque_pt', 'destaque_en'].includes(content);
+  const query = linkedin ? `?utm_source=linkedin&utm_medium=profile&utm_content=${content}` : '';
+  const referrer = URL.canParse(document.referrer) ? new URL(document.referrer) : null;
+  const fromLinkedIn = referrer?.protocol === 'https:' &&
+    /^(?:[a-z\d-]+\.)*linkedin\.com$|^lnkd\.in$/i.test(referrer.hostname);
+
+  fetch('https://gateway.umami.is/api/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    redirect: 'error',
+    keepalive: true,
+    body: JSON.stringify({
+      type: 'event',
+      payload: {
+        website,
+        hostname: page.hostname,
+        title: 'Professional Credentials Hub',
+        url: `/credentials/${query}`,
+        referrer: fromLinkedIn ? 'https://www.linkedin.com/' : '',
+      },
+    }),
+  }).catch(() => {});
+}
+
 function render() {
   translatePage();
   renderProfile();
@@ -807,3 +845,4 @@ window.addEventListener('hashchange', redirectLegacyCatalogAnchor);
 
 render();
 load();
+reportVisit();
