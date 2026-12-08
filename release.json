@@ -1,6 +1,6 @@
 {
-  "contentSha256": "51e6f1d79314746fc8eca75a2f48de1bbfc08693cf22e468a0e150e56c7c214e",
-  "credentials": 142,
+  "contentSha256": "32e8b543abdfa358b87814c850e31aa68b53b0f794ee628034ce9cd978e8a178",
+  "credentials": 143,
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "assets/app.js": "17e23137c15a1bfb06d4f974f3ede5b93927f2f3b03ff6ff709f54f4e97f300b",
@@ -8,7 +8,7 @@
     "assets/preferences.js": "a17837e90c0e06dfdbd0187086f47295491bb7d12f37cd3815048d56b7d5eb9e",
     "assets/social-card.png": "ca5f17f86ca7d7abdf0a5f4b2449089f96b91f068282fa116ab52099a911e0d8",
     "assets/styles.css": "aaeb4cfab3fa5c629ba0331931141d9c5ca68a43463a49b11eec9b955c69352a",
-    "data/credentials.json": "76408d0dccca2353cc868168b34db80674232ff2382dc7c43462e8bd1b2af060",
+    "data/credentials.json": "61d1e448f0bc404371de6091ed25cf70ef28c06927dbd2a3429b4e82f53c39a6",
     "documents/credential-032d6532458da0f313.pdf": "dab8df3cd2b505df86994b760cefa71d1258471ef0a99f699034b803c6580abd",
     "documents/credential-06035b3baf699a0951.pdf": "2d7ff3431423ed9a7db7a6ebc6b2045151b1ca0e1362cc9231ba1856d44dda64",
     "documents/credential-08d26ee0b52f4f0561.pdf": "62a172fe3baaee14c10988270f521b40dc30c8b1f1b7cc03c4c76500844c7852",
@@ -64,6 +64,7 @@
     "documents/credential-6e5fed060edaa7fde2.pdf": "246276992851b187f6154bd04cb7f6d7ce42dc44db384bb439a8c30c0bf5eb5e",
     "documents/credential-6f26cafc270c8eca54.pdf": "4ed0eb4e2d492b2363607593e8083be899132357cc3cd27b40eba306a2325359",
     "documents/credential-71b02531b21dc1c35b.pdf": "cf422508bbc93447ab4ac2fc3938811b820fa0e5fcdba8bfcd567f7fa44da18a",
+    "documents/credential-789970f1cc434da6bf.pdf": "18cccb95ed8cc827e787b916780cf731d6a2710cee8cbe6bda38451b7dd925d1",
     "documents/credential-78e5d5137f888cffaf.pdf": "a665c6dbaaae0cabc0efa30bb27cf74dcbf449a95f4967b32aecb35e7fa300cf",
     "documents/credential-7a7cf05feffdf7cafd.pdf": "eed436dab8bcc389fda1fa7f637495dc693a5759cff804d555124ada15ac5625",
     "documents/credential-80b62635df42992705.pdf": "43add314b8f34991d9229ca66c96e3dfc9c677e202bbdbf23aa78c1da80ab992",
@@ -109,7 +110,7 @@
     "documents/credential-f825ae995e3783c8d3.pdf": "bf34a98436512cd58fc0480f60fe5f87de356f857820436f01d8a2353f705db1",
     "index.html": "29a066ce4120aa8ccef813f9635b2353d505d73b627bdc3d37167348dc0760d8"
   },
-  "pdfs": 98,
+  "pdfs": 99,
   "schema": 1,
-  "version": "2026.12.08-51e6f1d79314"
+  "version": "2026.12.08-32e8b543abdf"
 }
