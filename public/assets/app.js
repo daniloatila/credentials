@@ -4,13 +4,7 @@ const words = {
     navCatalog: 'Acervo',
     dark: 'Ativar modo escuro', light: 'Ativar modo claro',
     introLabel: 'Portfólio profissional', defaultName: 'Credenciais profissionais',
-    browseAll: 'Explorar credenciais', metricsLabel: 'Indicadores de credenciais',
-    qualifications: 'Qualificações registradas', academicHours: 'Horas de formação acadêmica',
-    complementaryHours: 'Horas de formação complementar',
-    durationUnits: {
-      clock: { hour: ['hora', 'horas'], minute: ['minuto', 'minutos'] },
-      class: { hour: ['hora-aula', 'horas-aula'], minute: ['minuto-aula', 'minutos-aula'] },
-    },
+    browseAll: 'Explorar credenciais',
     areasHeading: 'Áreas de formação', catalog: 'Acervo de credenciais',
     loading: 'Carregando credenciais…', catalogView: 'Visualização do acervo',
     summaryView: 'Resumida', fullView: 'Completa', moreCredentials: 'Mostrar mais credenciais',
@@ -31,7 +25,7 @@ const words = {
     untitledCategory: 'Outras qualificações',
     view: 'Ver detalhes', close: 'Fechar',
     issuer: 'Instituição emissora', issue: 'Emissão', completion: 'Conclusão', activation: 'Ativação',
-    hours: 'Carga horária', openValidation: 'Consultar no emissor', progressCertificate: 'Certificado de progresso',
+    openValidation: 'Consultar no emissor', progressCertificate: 'Certificado de progresso',
     openDocument: 'Ver certificado', microCertificate: 'Microcertificação',
     opensTab: 'abre em outra guia',
     description: 'Portfólio de certificações profissionais, formação acadêmica e cursos complementares.',
@@ -44,13 +38,7 @@ const words = {
     navCatalog: 'Collection',
     dark: 'Switch to dark mode', light: 'Switch to light mode',
     introLabel: 'Professional portfolio', defaultName: 'Professional credentials',
-    browseAll: 'Explore credentials', metricsLabel: 'Credential metrics',
-    qualifications: 'Recorded credentials', academicHours: 'Academic education hours',
-    complementaryHours: 'Continuing education hours',
-    durationUnits: {
-      clock: { hour: ['hour', 'hours'], minute: ['minute', 'minutes'] },
-      class: { hour: ['class hour', 'class hours'], minute: ['class minute', 'class minutes'] },
-    },
+    browseAll: 'Explore credentials',
     areasHeading: 'Areas of study', catalog: 'Credential collection',
     loading: 'Loading credentials…', catalogView: 'Collection view',
     summaryView: 'Summary', fullView: 'Full collection', moreCredentials: 'Show more credentials',
@@ -71,7 +59,7 @@ const words = {
     untitledCategory: 'Other qualifications',
     view: 'View details', close: 'Close',
     issuer: 'Issuing institution', issue: 'Issue date', completion: 'Completion', activation: 'Activation',
-    hours: 'Duration', openValidation: 'Check with issuer', progressCertificate: 'Progress certificate',
+    openValidation: 'Check with issuer', progressCertificate: 'Progress certificate',
     openDocument: 'View certificate', microCertificate: 'Microcredential',
     opensTab: 'opens in a new tab',
     description: 'Portfolio of professional certifications, academic qualifications, and continuing education.',
@@ -192,14 +180,6 @@ function count(value) {
   return new Intl.NumberFormat(locale(), { maximumFractionDigits: 0 }).format(value);
 }
 
-function formatDuration(seconds, unit) {
-  const minutes = seconds < 3600;
-  const divisor = minutes ? 60 : 3600;
-  const value = Math.floor(seconds / divisor) + Number(seconds % divisor >= divisor / 2);
-  const labels = strings().durationUnits[unit][minutes ? 'minute' : 'hour'];
-  return [value ? count(value) : '<1', labels[Number(value > 1)]];
-}
-
 function quantity(value) {
   return `${count(value)} ${value === 1 ? strings().totalOne : strings().totalMany}`;
 }
@@ -272,13 +252,8 @@ function readCollection(value) {
     const issued = readDate(row.issued ?? row.issuedDate);
     const completed = readDate(row.completed);
     const activated = readDate(row.activated);
-    const duration = row.duration;
-    const hasDuration = duration && Number.isSafeInteger(duration.seconds) && duration.seconds > 0 &&
-      (duration.unit === 'clock' || duration.unit === 'class');
     const item = {
       id, title: row.title, type, category, issuer, issued, completed, activated,
-      duration: hasDuration ? duration : null,
-      classHours: Number.isSafeInteger(row.classHours) && row.classHours > 0 ? row.classHours : null,
       progressCertificate: issuer === 'EF English Live' && category === 'language' && type === 'course',
       priority: Number.isFinite(row.priority) ? row.priority : 0,
       featuredTopic: Object.hasOwn(featureRules, row.featuredTopic) ? row.featuredTopic : '',
@@ -371,31 +346,6 @@ function renderProfile() {
     container.replaceChildren(...profiles.map(([label, href]) => external(label, href)));
     container.hidden = profiles.length === 0;
   }
-}
-
-function renderHours(id, totals) {
-  const metric = node(id);
-  metric.replaceChildren();
-  if (totals.clock) {
-    const [number, unit] = formatDuration(totals.clock, 'clock');
-    const value = el('span', 'metric-value', `${number} `);
-    value.append(el('span', 'metric-unit', unit));
-    metric.append(value);
-  }
-  if (totals.class) metric.append(el('span', totals.clock ? 'metric-class' : '',
-    formatDuration(totals.class, 'class').join(' ')));
-  if (!metric.childNodes.length) metric.textContent = '—';
-}
-
-function renderMetrics() {
-  if (!collection) return;
-  const totals = { academic: { clock: 0, class: 0 }, complementary: { clock: 0, class: 0 } };
-  for (const { type, duration } of collection.credentials) {
-    if (duration) totals[type === 'academic' ? 'academic' : 'complementary'][duration.unit] += duration.seconds;
-  }
-  node('credential-count').textContent = count(collection.credentials.length);
-  renderHours('academic-hours', totals.academic);
-  renderHours('complementary-hours', totals.complementary);
 }
 
 function options(id, firstLabel, pairs) {
@@ -672,12 +622,9 @@ function renderDetail(item) {
   const title = withTitle(el('h2'), item.title);
   title.id = 'credential-title';
   const details = el('dl', 'credential-fields');
-  const duration = item.duration;
-  const reference = item.classHours ? ` (${count(item.classHours)} ${t.durationUnits.class.hour[Number(item.classHours !== 1)]})` : '';
   const fields = [
     [t.issuer, item.issuer],
     [eventDateLabel(item), displayDate(eventDate(item))],
-    [t.hours, duration ? `${formatDuration(duration.seconds, duration.unit).join(' ')}${reference}` : ''],
   ].filter(([, value]) => value);
   details.append(...fields.map(([label, value]) => field(label, value)));
   const content = node('credential-detail');
@@ -798,7 +745,6 @@ function render() {
   translatePage();
   renderProfile();
   if (collection) {
-    renderMetrics();
     renderControls();
     renderView();
     renderAreas();
@@ -841,8 +787,6 @@ async function load(focusAfter = false) {
       collection = null;
       node('results').replaceChildren();
       for (const id of ['featured-areas', 'catalog-tools']) node(id).hidden = true;
-      node('credential-count').textContent = '—';
-      renderHours(null);
       renderProfile();
     }
     renderLoadState();
